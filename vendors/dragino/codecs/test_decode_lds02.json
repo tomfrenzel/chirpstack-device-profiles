@@ -9,6 +9,7 @@
       "data": {
         "Node_type":"LDS02",
         "BAT_V":2.952,
+        "BAT_PERCENT":77,
         "MOD":1,
         "DOOR_OPEN_STATUS":0,
         "DOOR_OPEN_TIMES":7091,

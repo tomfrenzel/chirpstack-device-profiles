@@ -9,6 +9,8 @@ function Decode(fPort, bytes, variables) {
   // (array) of bytes to an object of fields.
   var value=(bytes[0]<<8 | bytes[1])&0x3FFF;
   var bat=value/1000;//Battery,units:V
+  // Estimate for 2xAAA: 3.2V full, 2.1V (Dragino low-battery level) empty
+  var bat_percent=Math.round(Math.min(100,Math.max(0,(bat-2.1)/(3.2-2.1)*100)));
   
   var door_open_status=bytes[0]&0x80?1:0;//1:open,0:close
   var water_leak_status=bytes[0]&0x40?1:0;
@@ -23,6 +25,7 @@ function Decode(fPort, bytes, variables) {
     return {
       Node_type:"LDS02",
 	  BAT_V:bat,
+	  BAT_PERCENT:bat_percent,
       MOD:mod,
       DOOR_OPEN_STATUS:door_open_status,
       DOOR_OPEN_TIMES:open_times,
@@ -38,6 +41,7 @@ function Decode(fPort, bytes, variables) {
   return {
       Node_type:"LWL02",
       BAT_V:bat,
+      BAT_PERCENT:bat_percent,
       MOD:mod,
       WATER_LEAK_STATUS:water_leak_status,
       WATER_LEAK_TIMES:leak_times,
@@ -50,6 +54,7 @@ function Decode(fPort, bytes, variables) {
   return {
       Node_type:"LWL02",
 	  BAT_V:bat,
+	  BAT_PERCENT:bat_percent,
       MOD:mod,
       DOOR_OPEN_STATUS:door_open_status,
       WATER_LEAK_STATUS:water_leak_status,
@@ -60,6 +65,7 @@ function Decode(fPort, bytes, variables) {
   return {
       Node_type:"LWL02",
 	  BAT_V:bat,
+	  BAT_PERCENT:bat_percent,
       MOD:mod,
   };
   }
